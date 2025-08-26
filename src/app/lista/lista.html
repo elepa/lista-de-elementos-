@@ -1,0 +1,48 @@
+<div class="dash">
+    <p>Elabora tu ensalada de fruta</p>
+    <div class="formulario">
+        <form>
+          <label style="padding: 20px;"  for="nombre">Ingresa la fruta que te gusta:</label>
+          <input [(ngModel)]="nuevoItem"  type="text" id="nombre" name="nombre"><br><br>
+          <div class="btncentra">
+            <button (click)="agregarItem()">Agregar </button>
+            <button (click)="mostrarBowl()">Mostrar Bowl </button>
+          </div>
+          @if (clickado) {
+                <h1 class="btncentra">fruta al bowl!!</h1>
+              }
+
+          @if (mostrarMensaje) {
+                <h1 class="btncentra">Deber ingresar una fruta!</h1>
+              }
+        </form>
+    </div>
+    <div>
+
+           @if (mostrarLLeno) {
+               <div class="dash">
+                  <h1> Tu Ensalada de fruta</h1>
+                  <div>
+                        <div class="listado">
+                          <ul>
+                             <h1 > Ingredientes</h1>
+                            @for (item of lista; track item) {
+                              <li>{{ item }}</li>
+                            }
+                          </ul>
+                        </div>
+                  </div>
+                </div>
+           }
+           @if (mostrarVacio) {
+             <div class="dash2">
+                <h1> Tu Bowl esta vacio!</h1>
+              </div>
+            }
+    </div>
+
+</div>
+
+
+
+
